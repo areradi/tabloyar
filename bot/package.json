@@ -1,0 +1,13 @@
+{
+  "name": "tabloyar-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Telegram bot for Tabloyar Mini App",
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
