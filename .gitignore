@@ -1,0 +1,9 @@
+# Local Telegram bot secrets and dependencies
+.env
+bot/.env
+node_modules/
+bot/node_modules/
+
+# OS / editor files
+.DS_Store
+*.log
