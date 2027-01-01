@@ -25,6 +25,9 @@ tabloyar/
     bot.mjs         Zero-dependency Node.js 18+ Telegram bot (/start, /feedback, /invoices)
     package.json    Start script (`npm start`)
     .env.example    Required environment variables
+  .github/
+    workflows/
+      bot.yml       Optional free GitHub Actions runner for the bot
   README.md
 ```
 
@@ -66,7 +69,7 @@ channelUrl stays empty until you create your own channel; the More tab then expl
 - **تاریخچه**: saved calculations with type, date and summary; tap to reopen the result; delete one or delete all with a confirmation dialog.
 - **آزمون**: five multiple-choice questions selected deterministically for the local day from five different categories; instant correct/incorrect feedback with the correct answer and a one-line explanation; end screen with score, best score, day streak and share.
 - **اشتراک**: Free vs Pro comparison table and three Telegram Stars plans: monthly 49 Stars, 3-month 119 Stars («پرفروش»), yearly 399 Stars. Payment buttons currently show the toast «به‌زودی فعال می‌شود»; the Stars flow is wired and can be switched on (see below).
-- **بیشتر**: about, channel link, feedback button opening the bot chat, terms/disclaimer page, version.
+- **بیشتر**: about, invite friends, channel link, feedback button opening the bot chat, terms/disclaimer page, version.
 
 Bottom navigation appears on the five main tabs: خانه، تاریخچه، آزمون، اشتراک، بیشتر. Inner pages hide it and show a back button as well as Telegram's BackButton.
 
@@ -174,6 +177,8 @@ The bot is required for the «باز کردن تابلویار» button, the fee
 
    Or host the `bot/` folder on any Node 18+ host (Render, Railway, Fly.io, a small VPS): build command none, start command `npm start`, and add the same environment variables in the host dashboard.
 
+   **Free GitHub Actions option:** the included `.github/workflows/bot.yml` runs the bot on GitHub Actions for about 5 hours 45 minutes every 6 hours, with no extra host account. In the repository open **Settings → Secrets and variables → Actions** and add two repository secrets: `BOT_TOKEN` and `ADMIN_CHAT_ID`. Then open **Actions → Tabloyar Bot → Run workflow**. On each start the bot sets its commands and the «تابلویار» menu button; messages sent during the short gap between runs are answered on the next run. For instant 24/7 operation, use a Node host as above.
+
 3. What the bot does:
    - `/start` sends the Persian welcome message and an inline button «باز کردن تابلویار» with `web_app.url = WEBAPP_URL`.
    - `/feedback` (or the Mini App's «ارسال بازخورد», which opens `https://t.me/<bot>?start=feedback`) asks for a message and forwards it to `ADMIN_CHAT_ID` with the sender's name and numeric id. `/cancel` cancels.
@@ -207,4 +212,5 @@ The three payment buttons currently show «به‌زودی فعال می‌شو�
 - Motor and main-breaker cable hints use fixed assumptions (copper, 20 m route, 3% voltage drop, in air) because their forms do not ask for a route length; the result notes state this explicitly.
 - The 3-phase cable voltage drop follows the requested Tabloyar formula using `L = 2 × one-way length`; see `cableVoltageDrop` in `calculators.js` if your design standard uses the one-way length in that formula.
 - No login, backend, AI, or analytics are included in this version.
+
 
