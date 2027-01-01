@@ -411,7 +411,7 @@
   function openChannel() {
     var url = String(CONFIG.channelUrl || '').trim();
     if (!url) {
-      showToast('لینک کانال در تنظیمات ثبت نشده است.');
+      showToast('کانال تابلویار هنوز راه‌اندازی نشده است.');
       return;
     }
     haptic('light');
@@ -421,7 +421,7 @@
   function openFeedback() {
     var username = String(CONFIG.botUsername || '').replace(/^@/, '').trim();
     if (!username) {
-      showToast('نام ربات پشتیبانی در تنظیمات ثبت نشده است.');
+      showToast('ربات پشتیبانی هنوز راه‌اندازی نشده است؛ به‌زودی فعال می‌شود.');
       return;
     }
     haptic('light');
@@ -2270,6 +2270,8 @@
 
   function renderMorePage(view) {
     var version = escapeHtml(CONFIG.version || '1.0.0');
+    var hasChannel = Boolean(String(CONFIG.channelUrl || '').trim());
+    var hasBot = Boolean(String(CONFIG.botUsername || '').replace(/^@/, '').trim());
     view.innerHTML =
       '<section aria-label="بیشتر">' +
         '<div class="page-head">' +
@@ -2293,12 +2295,12 @@
         '<div class="menu-card">' +
           '<button type="button" class="menu-item" data-action="open-channel">' +
             '<span class="menu-ico">' + icon('send') + '</span>' +
-            '<span class="menu-main"><span class="menu-title">کانال تابلویار</span><span class="menu-sub">اطلاعیه‌ها، نکات فنی و نسخه‌های جدید</span></span>' +
+            '<span class="menu-main"><span class="menu-title">کانال تابلویار</span><span class="menu-sub">' + (hasChannel ? 'اطلاعیه‌ها، نکات فنی و نسخه‌های جدید' : 'به‌زودی راه‌اندازی می‌شود') + '</span></span>' +
             icon('chevron-left', 'chev') +
           '</button>' +
           '<button type="button" class="menu-item" data-action="open-feedback">' +
             '<span class="menu-ico">' + icon('chat') + '</span>' +
-            '<span class="menu-main"><span class="menu-title">ارسال بازخورد و پیشنهاد</span><span class="menu-sub">پیام شما مستقیم برای پشتیبانی تابلویار ارسال می‌شود</span></span>' +
+            '<span class="menu-main"><span class="menu-title">ارسال بازخورد و پیشنهاد</span><span class="menu-sub">' + (hasBot ? 'پیام شما مستقیم برای پشتیبانی تابلویار ارسال می‌شود' : 'پس از ساخت ربات پشتیبانی فعال می‌شود') + '</span></span>' +
             icon('chevron-left', 'chev') +
           '</button>' +
           '<a class="menu-item" href="#/terms">' +
