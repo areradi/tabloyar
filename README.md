@@ -8,7 +8,7 @@ This folder is fully self-contained and lives next to the existing Shadowing Lab
 
 - Mini App (GitHub Pages, HTTPS): https://areradi.github.io/tabloyar/
 - Source repository (public, so free GitHub Pages can serve it): https://github.com/areradi/tabloyar
-- appUrl in index.html already points to the live address. botUsername and channelUrl are intentionally empty until the owner creates their own Telegram bot and channel; the More tab shows «به‌زودی راه‌اندازی می‌شود» and never opens someone else's account.
+- appUrl in index.html already points to the live address. botUsername is set to Tabloyavarbot (the owner's bot). channelUrl stays empty until the owner creates a channel, so the More tab shows «به‌زودی راه‌اندازی می‌شود» for the channel and never opens someone else's account. Feedback opens the bot chat and needs the bot process below to be running for forwarding to work.
 
 ## Folder layout
 
