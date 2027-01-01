@@ -10,7 +10,7 @@ This folder is fully self-contained and lives next to the existing Shadowing Lab
 - Telegram Mini App link: https://t.me/Tabloyavarbot/Tabloyavar
 - Source repository (public, so free GitHub Pages can serve it): https://github.com/areradi/tabloyar
 - appUrl in index.html is set to the Telegram Mini App link, so shared results point at the bot's Mini App. The bot's Web App button and BotFather still need the direct HTTPS GitHub Pages URL.
-- botUsername is set to Tabloyavarbot (the owner's bot). channelUrl stays empty until the owner creates a channel, so the More tab shows «به‌زودی راه‌اندازی می‌شود» for the channel and never opens someone else's account. Feedback opens the bot chat and needs the bot process below to be running for forwarding to work.
+- botUsername is set to Tabloyavarbot (the owner's bot) and channelUrl is set to the owner's channel (https://t.me/TabloyarApp). Feedback opens the bot chat and needs the bot process below to be running for forwarding to work.
 
 ## Folder layout
 
@@ -51,7 +51,7 @@ Edit `window.TABLOYAR_CONFIG` near the bottom of `index.html`:
 window.TABLOYAR_CONFIG = {
   appUrl: "https://t.me/Tabloyavarbot/Tabloyavar",
   botUsername: "Tabloyavarbot",       // your bot's username, without @
-  channelUrl: "",                     // empty until you create your own channel; then https://t.me/...
+  channelUrl: "https://t.me/TabloyarApp", // the owner's channel
   version: "1.0.0",
   payments: {
     enabled: false,                   // set true after adding Stars invoice links
@@ -60,7 +60,7 @@ window.TABLOYAR_CONFIG = {
 };
 ```
 
-channelUrl stays empty until you create your own channel; the More tab then explains that the channel is not set up yet instead of opening an unrelated Telegram account. Put your channel's https://t.me/... link there once it exists. botUsername holds your bot's username without @, and the feedback button opens that bot's chat. appUrl is the link included in shared results; it is set to the Telegram Mini App link (https://t.me/Tabloyavarbot/Tabloyavar), while the bot's Web App button and BotFather registration use the direct HTTPS GitHub Pages address.
+channelUrl is set to the owner's channel, so the More tab opens it; leave it empty until you have your own channel to avoid opening an unrelated Telegram account. botUsername holds your bot's username without @, and the feedback button opens that bot's chat. appUrl is the link included in shared results; it is set to the Telegram Mini App link (https://t.me/Tabloyavarbot/Tabloyavar), while the bot's Web App button and BotFather registration use the direct HTTPS GitHub Pages address.
 
 ## Pages
 
@@ -212,5 +212,6 @@ The three payment buttons currently show «به‌زودی فعال می‌شو�
 - Motor and main-breaker cable hints use fixed assumptions (copper, 20 m route, 3% voltage drop, in air) because their forms do not ask for a route length; the result notes state this explicitly.
 - The 3-phase cable voltage drop follows the requested Tabloyar formula using `L = 2 × one-way length`; see `cableVoltageDrop` in `calculators.js` if your design standard uses the one-way length in that formula.
 - No login, backend, AI, or analytics are included in this version.
+
 
 
