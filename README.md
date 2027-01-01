@@ -69,7 +69,8 @@ channelUrl is set to the owner's channel, so the More tab opens it; leave it emp
 - **تاریخچه**: saved calculations with type, date and summary; tap to reopen the result; delete one or delete all with a confirmation dialog.
 - **آزمون**: five multiple-choice questions selected deterministically for the local day from five different categories; instant correct/incorrect feedback with the correct answer and a one-line explanation; end screen with score, best score, day streak and share.
 - **اشتراک**: Free vs Pro comparison table and three Telegram Stars plans: monthly 49 Stars, 3-month 119 Stars («پرفروش»), yearly 399 Stars. Payment buttons currently show the toast «به‌زودی فعال می‌شود»; the Stars flow is wired and can be switched on (see below).
-- **بیشتر**: about, invite friends, channel link, feedback button opening the bot chat, terms/disclaimer page, version.
+- **بیشتر**: about, invite friends, channel link, EDZ file orders, feedback button opening the bot chat, terms/disclaimer page, version.
+- **سفارش فایل EDZ**: explains the single/bulk EPLAN EDZ file service (5-hour preparation, per-product pricing with quantity discounts, Stars or support/card-to-card payment) and starts a Telegram bot order with the «سفارش تکی» or «سفارش گروهی» button.
 
 Bottom navigation appears on the five main tabs: خانه، تاریخچه، آزمون، اشتراک، بیشتر. Inner pages hide it and show a back button as well as Telegram's BackButton.
 
@@ -180,6 +181,8 @@ The bot is required for the «باز کردن تابلویار» button, the fee
    **Free GitHub Actions option:** the included `.github/workflows/bot.yml` runs the bot on GitHub Actions for about 5 hours 45 minutes every 6 hours, with no extra host account. In the repository open **Settings → Secrets and variables → Actions** and add two repository secrets: `BOT_TOKEN` and `ADMIN_CHAT_ID`. Then open **Actions → Tabloyar Bot → Run workflow**. On each start the bot sets its commands and the «تابلویار» menu button; messages sent during the short gap between runs are answered on the next run. For instant 24/7 operation, use a Node host as above.
 
 3. What the bot does:
+   - `/edz` or the Mini App's EDZ order buttons start a single or bulk EPLAN EDZ file order; the bot forwards the order to `ADMIN_CHAT_ID`. Replying to that admin message with a text (for example the card number) or with the finished `.edz` document sends it to the customer; the customer can reply to bot messages to reach the admin.
+   - Optional EDZ pricing environment variables: `EDZ_PRICE_TOMAN`, `EDZ_PRICE_STARS`, `EDZ_TIERS` (default `1:0,5:5,10:10,20:15`), `EDZ_MAX_ITEMS` (default 50). With prices at 0 the order is quoted by support and paid by card-to-card; setting a Stars price adds the «پرداخت با ستاره تلگرام» button and a Telegram Stars invoice.
    - `/start` sends the Persian welcome message and an inline button «باز کردن تابلویار» with `web_app.url = WEBAPP_URL`.
    - `/feedback` (or the Mini App's «ارسال بازخورد», which opens `https://t.me/<bot>?start=feedback`) asks for a message and forwards it to `ADMIN_CHAT_ID` with the sender's name and numeric id. `/cancel` cancels.
    - `/invoices` (admin chat only) creates Telegram Stars invoice links for the three Pro plans.
@@ -212,6 +215,7 @@ The three payment buttons currently show «به‌زودی فعال می‌شو�
 - Motor and main-breaker cable hints use fixed assumptions (copper, 20 m route, 3% voltage drop, in air) because their forms do not ask for a route length; the result notes state this explicitly.
 - The 3-phase cable voltage drop follows the requested Tabloyar formula using `L = 2 × one-way length`; see `cableVoltageDrop` in `calculators.js` if your design standard uses the one-way length in that formula.
 - No login, backend, AI, or analytics are included in this version.
+
 
 
 
