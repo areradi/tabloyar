@@ -428,6 +428,11 @@
     openTelegramLink('https://t.me/' + encodeURIComponent(username) + '?start=feedback');
   }
 
+  function inviteFriends() {
+    haptic('light');
+    shareContent('تابلویار؛ دستیار محاسبات تابلو برق برای مهندسان و تابلوسازان.\nجریان موتور، سایز کابل، کلید اصلی، ترانسفورماتور، شینه، تهویه و آزمون روزانه.\nبرای باز کردن روی لینک بزنید:');
+  }
+
   /* ---------------------------------------------------------------------
    * Toast and confirm modal
    * ------------------------------------------------------------------- */
@@ -2293,6 +2298,11 @@
         '</div>' +
 
         '<div class="menu-card">' +
+          '<button type="button" class="menu-item" data-action="invite-friends">' +
+            '<span class="menu-ico">' + icon('share') + '</span>' +
+            '<span class="menu-main"><span class="menu-title">دعوت از دوستان و همکاران</span><span class="menu-sub">ارسال تابلویار به همکاران و گروه‌ها</span></span>' +
+            icon('chevron-left', 'chev') +
+          '</button>' +
           '<button type="button" class="menu-item" data-action="open-channel">' +
             '<span class="menu-ico">' + icon('send') + '</span>' +
             '<span class="menu-main"><span class="menu-title">کانال تابلویار</span><span class="menu-sub">' + (hasChannel ? 'اطلاعیه‌ها، نکات فنی و نسخه‌های جدید' : 'به‌زودی راه‌اندازی می‌شود') + '</span></span>' +
@@ -2458,6 +2468,9 @@
       case 'open-feedback':
         openFeedback();
         break;
+      case 'invite-friends':
+        inviteFriends();
+        break;
       default:
         break;
     }
@@ -2533,4 +2546,5 @@
     init();
   }
 })();
+
 
