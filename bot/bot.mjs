@@ -358,7 +358,8 @@ async function handleEdzOrderMessage(message) {
     '',
     edzQuoteText(quote),
     '',
-    'برای پاسخ به مشتری یا ارسال فایل EDZ، روی همین پیام ریپلای کن و متن یا فایل را بفرست.'
+    'برای پاسخ به مشتری یا ارسال فایل EDZ، روی همین پیام ریپلای کن و متن یا فایل را بفرست.',
+    'برای ارسال فاکتور ستاره تلگرام، روی همین پیام ریپلای کن و بنویس: /stars 50 (مبلغ را با عدد خودت عوض کن)'
   ].join('\n');
 
   await api('sendMessage', {
@@ -480,6 +481,29 @@ async function handleAdminEdzReply(message) {
   const orderId = marker.orderId;
   const footer = '\n\nپشتیبانی تابلویار • کد سفارش: ' + orderId;
   let sent = false;
+
+  if (typeof message.text === 'string' && /^\/(stars|invoice)\b/i.test(message.text.trim())) {
+    const parts = message.text.trim().split(/\s+/);
+    const stars = Math.floor(Number(parts[1] || 0));
+    if (!Number.isFinite(stars) || stars < 1) {
+      await api('sendMessage', { chat_id: ADMIN_CHAT_ID, text: 'مقدار ستاره را درست بنویس؛ مثال: /stars 50' });
+      return true;
+    }
+    await api('sendInvoice', {
+      chat_id: customerChatId,
+      title: 'فایل EDZ ایپلن',
+      description: 'سفارش فایل EDZ؛ کد سفارش: ' + orderId,
+      payload: 'edz:' + orderId + ':' + customerChatId + ':1',
+      provider_token: '',
+      currency: 'XTR',
+      prices: [{ label: 'سفارش فایل EDZ', amount: stars }]
+    });
+    await api('sendMessage', {
+      chat_id: ADMIN_CHAT_ID,
+      text: 'فاکتور ' + stars + ' ستاره‌ای برای مشتری ارسال شد. (کد سفارش: ' + orderId + ')'
+    });
+    return true;
+  }
 
   if (message.document) {
     const caption = truncateText((message.caption || 'فایل EDZ سفارش شما آماده شد.') + footer, 1000);
