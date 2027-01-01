@@ -302,7 +302,7 @@
       return;
     }
 
-    var isInner = route.name === 'calc' || route.name === 'terms';
+    var isInner = route.name === 'calc' || route.name === 'terms' || route.name === 'edz';
 
     try {
       if (tg.BackButton) {
@@ -431,6 +431,17 @@
   function inviteFriends() {
     haptic('light');
     shareContent('تابلویار؛ دستیار محاسبات تابلو برق برای مهندسان و تابلوسازان.\nجریان موتور، سایز کابل، کلید اصلی، ترانسفورماتور، شینه، تهویه و آزمون روزانه.\nبرای باز کردن روی لینک بزنید:');
+  }
+
+  function startEdzOrder(kind) {
+    var username = String(CONFIG.botUsername || '').replace(/^@/, '').trim();
+    if (!username) {
+      showToast('ربات تابلویار هنوز آماده نیست؛ به‌زودی فعال می‌شود.');
+      return;
+    }
+    haptic('light');
+    var payload = kind === 'bulk' ? 'edz_bulk' : 'edz_single';
+    openTelegramLink('https://t.me/' + encodeURIComponent(username) + '?start=' + payload);
   }
 
   /* ---------------------------------------------------------------------
@@ -968,6 +979,8 @@
         return { name: 'more', key: 'more' };
       case 'terms':
         return { name: 'terms', key: 'terms' };
+      case 'edz':
+        return { name: 'edz', key: 'edz' };
       case 'calc': {
         var calcId = safeDecode(parts[1] || '');
         if (!CALCULATORS[calcId]) return { name: 'home', key: 'home', redirect: 'home' };
@@ -1006,7 +1019,7 @@
 
   function goBack() {
     if (!state.route) return;
-    if (state.route.name !== 'calc' && state.route.name !== 'terms') return;
+    if (state.route.name !== 'calc' && state.route.name !== 'terms' && state.route.name !== 'edz') return;
 
     var target = null;
     while (state.routeStack.length > 0) {
@@ -1020,6 +1033,8 @@
     if (!target) {
       if (state.route.name === 'calc') {
         target = state.route.savedId ? 'history' : 'home';
+      } else if (state.route.name === 'edz') {
+        target = 'home';
       } else {
         target = 'more';
       }
@@ -1056,6 +1071,7 @@
     var activeTab = route.name;
     if (route.name === 'terms') activeTab = 'more';
     if (route.name === 'calc') activeTab = 'home';
+    if (route.name === 'edz') activeTab = 'home';
 
     $all('#bottom-nav .nav-item').forEach(function (item) {
       if (item.getAttribute('data-tab') === activeTab) {
@@ -1074,7 +1090,7 @@
 
     closeModal();
 
-    var isInner = route.name === 'calc' || route.name === 'terms';
+    var isInner = route.name === 'calc' || route.name === 'terms' || route.name === 'edz';
     nav.hidden = isInner;
     shell.setAttribute('data-nav', isInner ? 'hidden' : 'visible');
     shell.setAttribute('data-page', route.name);
@@ -1107,6 +1123,10 @@
       case 'terms':
         renderTermsPage(view);
         pageTitle = 'شرایط استفاده';
+        break;
+      case 'edz':
+        renderEdzPage(view);
+        pageTitle = 'سفارش فایل EDZ';
         break;
       case 'calc': {
         var rendered = renderCalculatorPage(view, route);
@@ -1223,6 +1243,18 @@
             '<div class="quiz-teaser-body">' +
               '<h3>' + quizTitle + '</h3>' +
               '<p>' + quizText + '</p>' +
+            '</div>' +
+            '<span class="quiz-teaser-go">' + icon('chevron-left') + '</span>' +
+          '</a>' +
+        '</section>' +
+
+        '<section aria-labelledby="edz-teaser-title">' +
+          '<div class="section-head"><h2 class="section-title" id="edz-teaser-title">فایل EDZ ایپلن</h2></div>' +
+          '<a class="quiz-teaser" href="#/edz">' +
+            '<span class="quiz-teaser-icon">' + icon('doc') + '</span>' +
+            '<div class="quiz-teaser-body">' +
+              '<h3>سفارش فایل EDZ محصولات</h3>' +
+              '<p>فایل طراحی محصول مورد نیازت را تکی یا گروهی سفارش بده؛ تحویل حدود ۵ ساعت پس از تایید.</p>' +
             '</div>' +
             '<span class="quiz-teaser-go">' + icon('chevron-left') + '</span>' +
           '</a>' +
@@ -2298,6 +2330,11 @@
         '</div>' +
 
         '<div class="menu-card">' +
+          '<a class="menu-item" href="#/edz">' +
+            '<span class="menu-ico">' + icon('doc') + '</span>' +
+            '<span class="menu-main"><span class="menu-title">سفارش فایل EDZ ایپلن</span><span class="menu-sub">فروش تکی و گروهی؛ تحویل حدود ۵ ساعته</span></span>' +
+            icon('chevron-left', 'chev') +
+          '</a>' +
           '<button type="button" class="menu-item" data-action="invite-friends">' +
             '<span class="menu-ico">' + icon('share') + '</span>' +
             '<span class="menu-main"><span class="menu-title">دعوت از دوستان و همکاران</span><span class="menu-sub">ارسال تابلویار به همکاران و گروه‌ها</span></span>' +
@@ -2329,6 +2366,42 @@
 
   function termsSection(title, text) {
     return '<section class="terms-section"><h2>' + escapeHtml(title) + '</h2><p>' + escapeHtml(text) + '</p></section>';
+  }
+
+  function renderEdzPage(view) {
+    view.innerHTML =
+      '<div class="calc-page">' +
+        '<div class="inner-head">' +
+          '<button type="button" class="icon-btn" data-action="go-back" aria-label="بازگشت">' + icon('back') + '</button>' +
+          '<div class="inner-head-title">' +
+            '<p class="eyebrow">فایل طراحی EPLAN</p>' +
+            '<h1>سفارش فایل EDZ</h1>' +
+          '</div>' +
+        '</div>' +
+        '<article class="card terms-card">' +
+          termsSection('فایل EDZ محصولات', 'فایل EDZ محصول مورد نیازت را برای استفاده در طراحی EPLAN سفارش بده. تیم تابلویار فایل را از دیتاپرتال EPLAN آماده می‌کند و در ربات برایت می‌فرستد.') +
+          termsSection('فروش تکی و گروهی', 'سفارش تکی برای یک محصول است و سفارش گروهی برای چند محصول. در سفارش گروهی هر محصول جدا حساب می‌شود و برای تعداد بیشتر تخفیف در نظر گرفته می‌شود.') +
+          termsSection('زمان آماده‌سازی', 'فایل EDZ حدود ۵ ساعت پس از تایید سفارش آماده می‌شود.') +
+          termsSection('پرداخت و تحویل', 'پرداخت با ستاره تلگرام یا هماهنگی کارت به کارت با پشتیبانی انجام می‌شود. فایل نهایی توسط ربات برایت ارسال می‌شود.') +
+        '</article>' +
+        '<div class="section-head"><h2 class="section-title">ثبت سفارش</h2></div>' +
+        '<div class="menu-card">' +
+          '<button type="button" class="menu-item" data-action="order-edz" data-kind="single">' +
+            '<span class="menu-ico">' + icon('doc') + '</span>' +
+            '<span class="menu-main"><span class="menu-title">سفارش تکی</span><span class="menu-sub">یک محصول؛ ارسال مشخصات در ربات</span></span>' +
+            icon('chevron-left', 'chev') +
+          '</button>' +
+          '<button type="button" class="menu-item" data-action="order-edz" data-kind="bulk">' +
+            '<span class="menu-ico">' + icon('busbar') + '</span>' +
+            '<span class="menu-main"><span class="menu-title">سفارش گروهی</span><span class="menu-sub">چند محصول؛ هر محصول جدا حساب می‌شود</span></span>' +
+            icon('chevron-left', 'chev') +
+          '</button>' +
+        '</div>' +
+        '<article class="card terms-card" style="margin-top:12px">' +
+          termsSection('مراحل سفارش', '۱. نوع سفارش را انتخاب کن و در ربات مشخصات محصول یا فهرست محصولات را بفرست. ۲. قیمت و روش پرداخت را با پشتیبانی هماهنگ کن یا با ستاره تلگرام پرداخت کن. ۳. فایل EDZ تا حدود ۵ ساعت پس از تایید آماده می‌شود. ۴. فایل در ربات برایت ارسال می‌شود.') +
+        '</article>' +
+        '<p class="terms-foot">اگر محصول یا مدل دقیق را نمی‌دانی، لینک صفحه محصول در دیتاپرتال EPLAN یا کاتالوگ را در ربات بفرست.</p>' +
+      '</div>';
   }
 
   function renderTermsPage(view) {
@@ -2471,6 +2544,9 @@
       case 'invite-friends':
         inviteFriends();
         break;
+      case 'order-edz':
+        startEdzOrder(actionEl.getAttribute('data-kind') || 'single');
+        break;
       default:
         break;
     }
@@ -2546,5 +2622,6 @@
     init();
   }
 })();
+
 
 
