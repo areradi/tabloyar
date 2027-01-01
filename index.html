@@ -211,15 +211,16 @@
   <script>
     /*
      * Tabloyar deployment settings.
-     * Replace botUsername, channelUrl and (optionally) appUrl with your own values.
+     * botUsername and channelUrl are empty until you create your own bot and channel;
+     * the More tab then shows «به‌زودی راه‌اندازی می‌شود» instead of opening someone else's account.
      * appUrl خالی باشد، آدرس فعلی همین صفحه برای اشتراک‌گذاری استفاده می‌شود.
      * برای فعال کردن پرداخت Telegram Stars، لینک‌های فاکتور XTR را در invoiceLinks قرار دهید
      * و payments.enabled را true کنید.
      */
     window.TABLOYAR_CONFIG = {
       appUrl: "https://areradi.github.io/tabloyar/",
-      botUsername: "TabloyarBot",
-      channelUrl: "https://t.me/TabloyarChannel",
+      botUsername: "",
+      channelUrl: "",
       version: "1.0.0",
       payments: {
         enabled: false,
