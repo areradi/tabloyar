@@ -40,6 +40,10 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Check bot syntax
+        if: steps.check.outputs.run == 'true'
+        run: node --check bot/bot.mjs
+
       - name: Run Tabloyar bot
         if: steps.check.outputs.run == 'true'
         env:
@@ -48,6 +52,11 @@ jobs:
           WEBAPP_URL: https://areradi.github.io/tabloyar/
           SET_MENU_BUTTON: "true"
           POLL_TIMEOUT_SECONDS: "25"
+          EDZ_PRICE_STARS: ${{ secrets.EDZ_PRICE_STARS }}
+          EDZ_PRICE_TOMAN: ${{ secrets.EDZ_PRICE_TOMAN }}
+          EDZ_TIERS: ${{ secrets.EDZ_TIERS }}
+          EDZ_MAX_ITEMS: ${{ secrets.EDZ_MAX_ITEMS }}
         run: |
           cd bot
           timeout 20700s node bot.mjs || true
+
