@@ -7,8 +7,10 @@ This folder is fully self-contained and lives next to the existing Shadowing Lab
 ## Live deployment
 
 - Mini App (GitHub Pages, HTTPS): https://areradi.github.io/tabloyar/
+- Telegram Mini App link: https://t.me/Tabloyavarbot/Tabloyavar
 - Source repository (public, so free GitHub Pages can serve it): https://github.com/areradi/tabloyar
-- appUrl in index.html already points to the live address. botUsername is set to Tabloyavarbot (the owner's bot). channelUrl stays empty until the owner creates a channel, so the More tab shows «به‌زودی راه‌اندازی می‌شود» for the channel and never opens someone else's account. Feedback opens the bot chat and needs the bot process below to be running for forwarding to work.
+- appUrl in index.html is set to the Telegram Mini App link, so shared results point at the bot's Mini App. The bot's Web App button and BotFather still need the direct HTTPS GitHub Pages URL.
+- botUsername is set to Tabloyavarbot (the owner's bot). channelUrl stays empty until the owner creates a channel, so the More tab shows «به‌زودی راه‌اندازی می‌شود» for the channel and never opens someone else's account. Feedback opens the bot chat and needs the bot process below to be running for forwarding to work.
 
 ## Folder layout
 
@@ -44,8 +46,8 @@ Edit `window.TABLOYAR_CONFIG` near the bottom of `index.html`:
 
 ```js
 window.TABLOYAR_CONFIG = {
-  appUrl: "https://areradi.github.io/tabloyar/",   // live GitHub Pages address
-  botUsername: "",                    // empty until you create your own bot; then بدون @
+  appUrl: "https://t.me/Tabloyavarbot/Tabloyavar",
+  botUsername: "Tabloyavarbot",       // your bot's username, without @
   channelUrl: "",                     // empty until you create your own channel; then https://t.me/...
   version: "1.0.0",
   payments: {
@@ -55,7 +57,7 @@ window.TABLOYAR_CONFIG = {
 };
 ```
 
-Replace `YOUR_BOT_USERNAME` and `YOUR_CHANNEL_LINK` with your real bot username and channel once you have created them. Leave both empty until then: the More tab shows a coming-soon note instead of opening an unrelated account. Setting `appUrl` to your deployed HTTPS address ensures shared results always point at the production Mini App.
+channelUrl stays empty until you create your own channel; the More tab then explains that the channel is not set up yet instead of opening an unrelated Telegram account. Put your channel's https://t.me/... link there once it exists. botUsername holds your bot's username without @, and the feedback button opens that bot's chat. appUrl is the link included in shared results; it is set to the Telegram Mini App link (https://t.me/Tabloyavarbot/Tabloyavar), while the bot's Web App button and BotFather registration use the direct HTTPS GitHub Pages address.
 
 ## Pages
 
@@ -130,7 +132,7 @@ Pick one of these:
 2. In repository **Settings → Pages**, choose the branch/folder and save.
 3. Use the published `https://<user>.github.io/<repo>/` URL. Because the app uses hash routes, no SPA rewrite rules are needed.
 
-After deployment, set `TABLOYAR_CONFIG.appUrl` to that HTTPS URL (for example `https://tabloyar.netlify.app/`) and redeploy/update the files. This makes «اشتراک‌گذاری نتیجه» always include the production link.
+After deployment, set `TABLOYAR_CONFIG.appUrl` to the public link you want included in shared results (for example the deployed HTTPS URL or the Telegram Mini App link) and redeploy/update the files. This makes «اشتراک‌گذاری نتیجه» always include the chosen link.
 
 ### 3. Register the Mini App with BotFather
 
@@ -138,7 +140,7 @@ After deployment, set `TABLOYAR_CONFIG.appUrl` to that HTTPS URL (for example `h
 2. Select your bot.
 3. Enter the title `تابلویار` and a short description.
 4. Upload a 640×360 cover image if asked.
-5. Send the full HTTPS URL of the deployed app (the same value as `appUrl`).
+5. Send the full HTTPS URL of the deployed app (for example `https://areradi.github.io/tabloyar/`), not the t.me Mini App link.
 
 ### 4. Set the bot menu button
 
@@ -146,6 +148,7 @@ Either let the bundled bot set it on startup (`setChatMenuButton` with a `web_ap
 
 1. Send `/setmenubutton` to @BotFather.
 2. Select your bot, send the deployed HTTPS URL, and send the button title `تابلویار`.
+   If /setmenubutton is not suggested by BotFather, either open /mybots → your bot → Bot Settings → Menu Button → Configure menu button, or skip it: the t.me/<bot>/<app> link opens the Mini App directly, and the bundled bot sets the menu button automatically when run with SET_MENU_BUTTON=true.
 3. Optionally use `/setcommands`:
    ```text
    start - شروع و باز کردن تابلویار
@@ -196,7 +199,7 @@ The three payment buttons currently show «به‌زودی فعال می‌شو�
 6. Press «اشتراک‌گذاری نتیجه» and confirm the Telegram share sheet opens with the Persian result and app link.
 7. Open More → feedback; send a message and confirm it arrives in the admin chat.
 8. Tap each Pro plan: the toast «به‌زودی فعال می‌شود» should appear (or complete a Stars payment after enabling invoices).
-9. Share results to a chat and open the shared link to confirm it loads the deployed HTTPS URL.
+9. Share results to a chat and open the shared link to confirm it loads the configured appUrl (the Telegram Mini App link by default).
 
 ## Notes and limitations
 
@@ -204,3 +207,4 @@ The three payment buttons currently show «به‌زودی فعال می‌شو�
 - Motor and main-breaker cable hints use fixed assumptions (copper, 20 m route, 3% voltage drop, in air) because their forms do not ask for a route length; the result notes state this explicitly.
 - The 3-phase cable voltage drop follows the requested Tabloyar formula using `L = 2 × one-way length`; see `cableVoltageDrop` in `calculators.js` if your design standard uses the one-way length in that formula.
 - No login, backend, AI, or analytics are included in this version.
+
