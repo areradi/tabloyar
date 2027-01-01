@@ -4,6 +4,12 @@ A Persian (RTL) Telegram Mini App for electrical panel designers and panel build
 
 This folder is fully self-contained and lives next to the existing Shadowing Lab project, so it can be deployed on its own as a static site.
 
+## Live deployment
+
+- Mini App (GitHub Pages, HTTPS): https://areradi.github.io/tabloyar/
+- Source repository (public, so free GitHub Pages can serve it): https://github.com/areradi/tabloyar
+- appUrl in index.html already points to the live address. botUsername and channelUrl are intentionally empty until the owner creates their own Telegram bot and channel; the More tab shows «به‌زودی راه‌اندازی می‌شود» and never opens someone else's account.
+
 ## Folder layout
 
 ```text
@@ -38,9 +44,9 @@ Edit `window.TABLOYAR_CONFIG` near the bottom of `index.html`:
 
 ```js
 window.TABLOYAR_CONFIG = {
-  appUrl: "",                         // خالی = current page URL; otherwise your public Mini App URL
-  botUsername: "TabloyarBot",         // بدون @ — used by «ارسال بازخورد» in the More tab
-  channelUrl: "https://t.me/TabloyarChannel",
+  appUrl: "https://areradi.github.io/tabloyar/",   // live GitHub Pages address
+  botUsername: "",                    // empty until you create your own bot; then بدون @
+  channelUrl: "",                     // empty until you create your own channel; then https://t.me/...
   version: "1.0.0",
   payments: {
     enabled: false,                   // set true after adding Stars invoice links
@@ -49,7 +55,7 @@ window.TABLOYAR_CONFIG = {
 };
 ```
 
-Replace `TabloyarBot` and `TabloyarChannel` with your real bot username and channel. Setting `appUrl` to your deployed HTTPS address ensures shared results always point at the production Mini App.
+Replace `YOUR_BOT_USERNAME` and `YOUR_CHANNEL_LINK` with your real bot username and channel once you have created them. Leave both empty until then: the More tab shows a coming-soon note instead of opening an unrelated account. Setting `appUrl` to your deployed HTTPS address ensures shared results always point at the production Mini App.
 
 ## Pages
 
@@ -101,7 +107,7 @@ Storage is browser/Telegram local only. Nothing is sent to a server by the Mini 
 ### 1. Create the bot with BotFather
 
 1. Open [@BotFather](https://t.me/BotFather) in Telegram and send `/newbot`.
-2. Choose a display name (for example `تابلویار`) and a username ending in `bot` (for example `TabloyarBot`). Save the token; do not commit it.
+2. Choose a display name (for example `تابلویار`) and a username ending in `bot` (for example `YOUR_BOT_USERNAME`). Save the token; do not commit it. Usernames already used by other people on Telegram are not yours to use.
 3. Optional: `/setdescription` and `/setuserpic` to brand the bot.
 4. Put the bot username (without `@`) in `TABLOYAR_CONFIG.botUsername` in `index.html`.
 
